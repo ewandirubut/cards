@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meera turns 30</title>
+<meta name="description" content="A birthday memory website with photos, surprise games and a wishes page.">
+<link href="https://fonts.googleapis.com/css2?family=Modak&family=Mukta:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--mango:#ffc02b;--plum:#3d0b4a;--pink:#cf0f5c;--leaf:#0b6b4f;--marigold:#f26a0a;--paper:#fff}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--mango);color:var(--plum);font:400 18px/1.5 Mukta,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2{font-family:Modak,Mukta,sans-serif;font-weight:400;line-height:.95;text-wrap:balance}
+h1{font-size:clamp(88px,29vw,230px);color:var(--pink)}
+h2{font-size:clamp(42px,11vw,72px);color:var(--pink);margin-bottom:12px}
+h3{font-size:22px;line-height:1.25}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--plum);outline-offset:3px}
+[hidden]{display:none!important}
+.btn{background:var(--pink);color:#fff;font-weight:700;padding:12px 24px;border-radius:12px;min-height:48px}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+#garland{display:block;width:100%;height:92px}
+#garland g{transform-box:fill-box;transform-origin:top;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+input,textarea{width:100%;background:#fff;border:2px solid var(--plum);border-radius:12px;padding:11px 14px}
+label{display:block;font-weight:700;margin:14px 0 5px}
+#gate{text-align:center;padding-top:26px;padding-bottom:50px}
+#gate form{max-width:340px;margin:26px auto 0;text-align:left}
+#gate .btn{width:100%;margin-top:14px}
+.err{min-height:28px;margin-top:8px;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--plum);display:flex;justify-content:center;gap:4px;padding:6px}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:9px 18px;border-radius:9px}
+nav a[aria-current]{background:var(--mango);color:var(--plum)}
+main.wrap{padding:26px 20px 50px}
+.hero{text-align:center;margin-bottom:34px}
+.hero p{max-width:31em;margin:6px auto 0}
+.photos{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 16px}
+@media(min-width:700px){.photos{grid-template-columns:repeat(3,1fr);gap:32px 24px}}
+.photo{background:var(--paper);padding:8px 8px 10px;text-align:left;border-radius:3px;position:relative;transition:transform .2s;box-shadow:0 3px 0 #c98a00}
+.photo:nth-child(odd){transform:rotate(-1.6deg)}.photo:nth-child(even){transform:rotate(1.4deg)}
+.photo:hover{transform:rotate(0) scale(1.03)}
+.photo:before{content:"";position:absolute;top:-13px;left:50%;width:12px;height:25px;margin-left:-6px;background:var(--leaf);border-radius:3px;z-index:1}
+.photo svg,dialog svg{display:block;width:100%;height:auto}
+.photo b{display:block;margin-top:7px;line-height:1.25}
+dialog{border:0;border-radius:6px;padding:12px;margin:auto;width:min(92vw,620px);color:var(--plum)}
+dialog::backdrop{background:#3d0b4ae0}
+dialog p{margin:4px 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row .ghost{background:#f3e6f5;color:var(--plum)}
+.game{background:var(--paper);border-radius:16px;padding:20px;margin-top:22px}
+#sky{position:relative;height:330px;margin:14px 0;border-radius:12px;background:#bfe9f5;overflow:hidden}
+.bal{position:absolute;width:62px;height:76px;border-radius:50% 50% 48% 48%;color:#fff;font:400 32px/1 Modak,Mukta,sans-serif;animation:bob 2.6s ease-in-out infinite alternate}
+.bal:after{content:"";position:absolute;left:50%;top:100%;height:26px;border-left:2px solid #3d0b4a66}
+.bal.no{animation:no .3s}
+@keyframes bob{to{translate:0 -14px}}
+@keyframes no{25%{translate:-8px 0}75%{translate:8px 0}}
+#slots{display:flex;gap:7px}
+#slots span{width:44px;height:50px;border-radius:9px;background:#f3e6f5;display:grid;place-items:center;font:400 30px/1 Modak,Mukta,sans-serif;color:var(--pink)}
+.secret{margin-top:14px;font-weight:700}
+.opt{display:block;width:100%;text-align:left;background:#f3e6f5;border-radius:10px;padding:12px 14px;margin-top:9px;font-weight:600}
+.opt.yes{background:var(--leaf);color:#fff}.opt.nope{background:#dcd0df}
+#wall{display:grid;gap:14px;margin-top:26px;padding:0;list-style:none}
+@media(min-width:700px){#wall{grid-template-columns:1fr 1fr}}
+#wall li{background:var(--paper);border-radius:14px;padding:16px 18px;overflow-wrap:anywhere}
+#wall b{display:block;color:var(--pink);margin-top:6px}
+footer{border-top:2px solid var(--plum);padding:16px 0 40px;font-size:16px}
+.bit{position:fixed;top:-20px;width:11px;height:15px;z-index:9;pointer-events:none;animation:fall 2.8s linear forwards}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(800deg)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.bit{display:none}}
+</style>
+</head>
+<body>
+<svg id="garland" aria-hidden="true" preserveAspectRatio="xMidYMin slice" viewBox="0 0 900 92"></svg>
+
+<section id="gate" class="wrap">
+  <p>You're invited to celebrate</p>
+  <h1>Meera</h1>
+  <form id="enter">
+    <label for="pw">Guest password</label>
+    <input id="pw" autocomplete="off" autocapitalize="none">
+    <button class="btn">Open the birthday</button>
+    <p class="err" id="pwErr" role="status">Demo password: mango</p>
+  </form>
+</section>
+
+<div id="site" hidden>
+  <nav><a href="#photos">Photos</a><a href="#games">Games</a><a href="#wishes">Wishes</a></nav>
+  <main class="wrap">
+    <section id="v-photos">
+      <div class="hero"><h1>Meera</h1><h3>turns 30 today</h3><p>Thirty years, six favourite moments. Tap a photo to hear the story behind it.</p></div>
+      <div class="photos" id="grid"></div>
+    </section>
+    <section id="v-games" hidden>
+      <h2>Two surprises</h2>
+      <p>Finish both to unlock Meera's messages for you.</p>
+      <div class="game"><h3>Pop her name</h3><p>Pop the balloons in order to spell MEERA.</p>
+        <div id="sky"></div><div id="slots"></div><p class="secret" id="s1" role="status"></p></div>
+      <div class="game"><h3 id="q"></h3><div id="opts"></div><p class="secret" id="s2" role="status"></p><button class="btn" id="next" hidden>Next question</button></div>
+    </section>
+    <section id="v-wishes" hidden>
+      <h2>Leave a wish</h2>
+      <form id="wish"><label for="who">Your name</label><input id="who" maxlength="40" required>
+        <label for="msg">Your message</label><textarea id="msg" rows="3" maxlength="300" required></textarea>
+        <button class="btn" style="margin-top:14px">Add my wish</button></form>
+      <ul id="wall"></ul>
+    </section>
+  </main>
+  <footer><div class="wrap">This is a demo by Ewan. Meera, her guests and the drawings are made up. On a real site your own photos go here, and photos, wishes and the guest password are kept on a server. In this demo, a wish is saved only on your own phone.</div></footer>
+</div>
+<dialog id="box"><div id="big"></div><h3 id="cap"></h3><p id="story"></p><div class="row"><button class="btn" id="nx">Next photo</button><button class="btn ghost" id="cl">Close</button></div></dialog>
+
+<script>
+const $=i=>document.getElementById(i),C=['#cf0f5c','#0b6b4f','#f26a0a','#3d0b4a','#1577a8'];
+// garland
+let g='<path d="M0 8H900" stroke="#0b6b4f" stroke-width="5"/>';
+for(let i=0;i<20;i++){const x=22+i*45,n=i%2?3:2;let s=`<path d="M${x} 8v${n*19+6}" stroke="#0b6b4f" stroke-width="2"/>`;
+  for(let k=0;k<n;k++){const y=19+k*19,c=(i+k)%2?'#f26a0a':'#cf0f5c';for(let a=0;a<8;a++)s+=`<circle cx="${x+6*Math.cos(a*.785)}" cy="${y+6*Math.sin(a*.785)}" r="4.4" fill="${c}"/>`;s+=`<circle cx="${x}" cy="${y}" r="4" fill="#ffe08a"/>`}
+  s+=`<path d="M${x} ${n*19+10}q9 10 0 20q-9 -10 0 -20" fill="#0b6b4f"/>`;g+=`<g style="animation-delay:-${i*.4}s">${s}</g>`}
+$('garland').innerHTML=g;
+// drawings that stand in for photos
+const face=(x,y,r,top,hair='#2a1420')=>`<path d="M${x-r*1.5} ${y+r*3.6}q0-${r*2.3} ${r*1.5}-${r*2.3}t${r*1.5} ${r*2.3}z" fill="${top}"/><circle cx="${x}" cy="${y-r*.12}" r="${r*1.16}" fill="${hair}"/><circle cx="${x}" cy="${y+r*.15}" r="${r*.92}" fill="#b9754a"/><path d="M${x-r*.35} ${y+r*.4}q${r*.35} ${r*.4} ${r*.7} 0" stroke="#fff" stroke-width="${r*.14}" fill="none"/><circle cx="${x-r*.34}" cy="${y+r*.05}" r="${r*.1}"/><circle cx="${x+r*.34}" cy="${y+r*.05}" r="${r*.1}"/>`;
+const pic=(bg,s)=>`<svg viewBox="0 0 200 170" aria-hidden="true"><path fill="${bg}" d="M0 0h200v170H0z"/>${s}</svg>`;
+const P=[
+['First cake, 1997','She put her whole hand in it before anyone could light the candle.',pic('#ffd9e6',face(100,58,25,'#1577a8')+'<path d="M0 138h200v32H0z" fill="#cf0f5c"/><path d="M62 108h76v32H62z" fill="#fff"/><path d="M62 108h76v9q-9 9-19 0t-19 0-19 0-19 0z" fill="#f26a0a"/><path d="M98 90h5v18h-5z" fill="#0b6b4f"/><circle cx="100" cy="86" r="5" fill="#ffc02b"/>')],
+['Big school, 2002','New shoes, a very large bag, and not one tear. Papa cried instead.',pic('#cfeee2','<path d="M20 50h160v90H20z" fill="#f7b27a"/><path d="M10 52L100 14l90 38z" fill="#cf0f5c"/><path d="M34 66h26v24H34zM140 66h26v24h-26z" fill="#fff"/><path d="M0 138h200v32H0z" fill="#0b6b4f"/>'+face(100,92,17,'#fff')+'<path d="M66 118h16v30H66z" fill="#1577a8"/>')],
+['Beach week, 2011','Four cousins, one umbrella, and sand in the biryani.',pic('#9fdcf0','<circle cx="160" cy="34" r="17" fill="#ffc02b"/><path d="M0 84h200v40H0z" fill="#1577a8"/><path d="M0 112q50-14 100 0t100 0v58H0z" fill="#ffe0a3"/><path d="M52 58v88" stroke="#3d0b4a" stroke-width="4"/><path d="M8 66q44-52 88 0z" fill="#cf0f5c"/><path d="M36 66q16-50 32 0z" fill="#fff"/>'+face(122,98,14,'#f26a0a')+face(160,104,13,'#0b6b4f'))],
+['The degree, 2018','She threw the cap so high it landed on the principal.',pic('#e5d8f2','<path d="M0 142h200v28H0z" fill="#3d0b4a"/>'+face(100,84,24,'#3d0b4a')+'<path d="M58 38l42-17 42 17-42 17z" fill="#1d0524"/><path d="M134 40v22" stroke="#ffc02b" stroke-width="4"/><path d="M26 112h38v13H26z" fill="#fff"/><path d="M42 112h6v13h-6z" fill="#cf0f5c"/>')],
+['Night train, 2021','Eleven hours, two flasks of chai, and a window seat she would not share.',pic('#2b2360','<circle cx="152" cy="36" r="13" fill="#ffe9b0"/><path d="M0 104l44-42 38 30 40-46 78 60v64H0z" fill="#43358a"/><path d="M0 100h200v44H0z" fill="#f26a0a"/><path d="M12 110h34v20H12zM60 110h34v20H60zM108 110h34v20h-34zM156 110h34v20h-34z" fill="#ffe9b0"/><path d="M0 144h200v26H0z" fill="#150f35"/><circle cx="77" cy="121" r="7" fill="#2a1420"/>')],
+['Biscuit comes home, 2024','The plan was to look at puppies. Only to look.',pic('#ffe7a8','<path d="M0 132h200v38H0z" fill="#0b6b4f"/>'+face(68,72,22,'#cf0f5c')+'<path d="M112 152q0-44 28-44t28 44z" fill="#b5692a"/><circle cx="140" cy="98" r="20" fill="#c97a35"/><path d="M120 88q-12 6-7 26 11-2 11-22zM160 88q12 6 7 26-11-2-11-22z" fill="#7c4217"/><circle cx="133" cy="95" r="2.6"/><circle cx="147" cy="95" r="2.6"/><path d="M135 103h10l-5 6z"/>')]];
+P.forEach((p,i)=>{const b=document.createElement('button');b.className='photo';b.innerHTML=p[2]+`<b>${p[0]}</b>`;b.onclick=()=>show(i);$('grid').append(b)});
+let cur=0;function show(i){cur=i%P.length;$('big').innerHTML=P[cur][2];$('cap').textContent=P[cur][0];$('story').textContent=P[cur][1];if(!$('box').open)$('box').showModal()}
+$('nx').onclick=()=>show(cur+1);$('cl').onclick=()=>$('box').close();$('box').onclick=e=>{if(e.target===$('box'))$('box').close()};
+// password and pages
+$('enter').onsubmit=e=>{e.preventDefault();if($('pw').value.trim().toLowerCase()==='mango'){$('gate').hidden=true;$('site').hidden=false;go();party()}else{$('pwErr').textContent='That password is not right. For this demo, type mango.';$('pw').select()}};
+function go(){const v=['photos','games','wishes'].find(x=>'#'+x===location.hash)||'photos';['photos','games','wishes'].forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',go);
+function party(){for(let i=0;i<60;i++){const d=document.createElement('i');d.className='bit';d.style.cssText=`left:${Math.random()*100}vw;background:${C[i%5]};--x:${Math.random()*160-80}px;animation-delay:${Math.random()*.7}s`;document.body.append(d);setTimeout(()=>d.remove(),3800)}}
+// balloons
+const W='MEERA';let at=0;$('slots').innerHTML='<span></span>'.repeat(5);
+[...'EKMSRAEU'].forEach((l,i)=>{const b=document.createElement('button');b.className='bal';b.textContent=l;b.setAttribute('aria-label','Balloon '+l);b.style.cssText=`left:${4+(i%4)*24.5}%;top:${i<4?30+i%2*22:178+i%2*22}px;background:${C[i%5]};animation-delay:-${i*.5}s`;
+b.onclick=()=>{if(l===W[at]){$('slots').children[at++].textContent=l;b.remove();if(at===5){$('s1').textContent='Surprise! Meera says: "You spelled it right. That is more than my bank can do."';party()}}else{b.classList.remove('no');void b.offsetWidth;b.classList.add('no')}};$('sky').append(b)});
+// quiz
+const Q=[['What does Meera order every single time?',['Masala dosa','Plain toast','Just water'],0],['Who is Biscuit?',['Her brother','Her dog','Her car'],1],['Who cried on her first day of school?',['Meera','The teacher','Papa'],2]];let n=0,ok=0;
+function ask(){const[q,o,a]=Q[n];$('q').textContent=`How well do you know her? ${n+1} of 3`;$('opts').innerHTML='';$('s2').textContent=q;$('next').hidden=true;
+o.forEach((t,i)=>{const b=document.createElement('button');b.className='opt';b.textContent=t;b.onclick=()=>{[...$('opts').children].forEach((x,k)=>{x.disabled=true;if(k===a)x.classList.add('yes')});if(i===a)ok++;else b.classList.add('nope');if(++n<3){$('next').hidden=false}else{$('s2').textContent=`You got ${ok} of 3. `+(ok===3?'Meera says: "You get the first slice of cake."':'Meera says: "Look at my photos again, then come and eat cake."');party()}};$('opts').append(b)})}
+$('opts').before($('s2'));$('next').onclick=ask;ask();
+// wishes
+let mine=[];try{mine=JSON.parse(localStorage.getItem('bdayWishes'))||[]}catch(e){}
+const seed=[['Anu','Thirty looks good on you. Keep the window seat, you earned it.'],['Kabir','Happy birthday from the cousin who still has sand in his bag.']];
+function wall(){$('wall').innerHTML='';[...mine,...seed].forEach(([w,m])=>{const l=document.createElement('li'),b=document.createElement('b');l.textContent=m;b.textContent=w;l.append(b);$('wall').append(l)})}wall();
+$('wish').onsubmit=e=>{e.preventDefault();const w=$('who').value.trim(),m=$('msg').value.trim();if(!w||!m)return;mine.unshift([w,m]);try{localStorage.setItem('bdayWishes',JSON.stringify(mine))}catch(e){}e.target.reset();wall();party()};
+</script>
+</body>
+</html>
